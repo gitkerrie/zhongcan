@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailCapture from '../components/EmailCapture.astro';
+import { getCollection } from 'astro:content';
+
+const recipes = (await getCollection('recipes')).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+const stories = (await getCollection('stories')).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+const guides = (await getCollection('guides')).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+
+const featured = recipes[0];
+---
+
+<BaseLayout
+  title="Chinese Home Cooking, Decoded for Western Kitchens"
+  description="Bilingual recipes, city-level ingredient sourcing guides, and the cultural story behind each dish — built for English-speaking cooks who want real Chinese home cooking, not takeout."
+>
+  <!-- Hero -->
+  <section class="mx-auto max-w-5xl py-12 sm:py-20">
+    <div class="rounded-3xl bg-gradient-to-br from-chili-600 to-chili-700 px-6 py-16 text-center text-white sm:px-12">
+      <p class="text-sm font-medium uppercase tracking-widest text-chili-50">Hunan · 2026 trend</p>
+      <h1 class="mx-auto mt-3 max-w-2xl text-4xl font-bold leading-tight sm:text-5xl">
+        The dish that broke the Western internet.<br />Now you can cook it.
+      </h1>
+      <p class="mx-auto mt-5 max-w-xl text-lg text-chili-50">
+        辣椒炒肉 (chili stir-fried pork) went viral on TikTok and YouTube. Here's the precise
+        recipe, the cultural story, and exactly where to buy the ingredients — wherever you are.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/recipes/chili-stir-fried-pork" class="rounded-lg bg-white px-6 py-3 font-semibold text-chili-700 hover:bg-chili-50">
+          Get the recipe →
+        </a>
+        <a href="/guides/where-to-buy-chinese-ingredients-nyc" class="rounded-lg border border-chili-50 px-6 py-3 font-semibold text-white hover:bg-chili-700">
+          Find ingredients near you
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three pillars -->
+  <section class="mx-auto max-w-5xl pb-12">
+    <div class="grid gap-6 sm:grid-cols-3">
+      <a href="/recipes/chili-stir-fried-pork" class="rounded-2xl border border-wok-100 bg-white p-6 transition hover:shadow-md">
+        <div class="text-3xl">🍳</div>
+        <h2 class="mt-3 text-lg font-bold text-wok-900">Precise recipes</h2>
+        <p class="mt-2 text-sm text-wok-700">
+          No "season to taste." Exact quantities, step-by-step video, and a substitution ladder for
+          every ingredient so the recipe never dies on a missing item.
+        </p>
+      </a>
+      <a href="/stories/chili-stir-fried-pork" class="rounded-2xl border border-wok-100 bg-white p-6 transition hover:shadow-md">
+        <div class="text-3xl">📜</div>
+        <h2 class="mt-3 text-lg font-bold text-wok-900">Cultural stories</h2>
+        <p class="mt-2 text-sm text-wok-700">
+          The history behind the dish — Hunan vs. Sichuan heat, why chilies aren't native to China,
+          and what 镬气 (wok hei) actually means.
+        </p>
+      </a>
+      <a href="/guides/where-to-buy-chinese-ingredients-nyc" class="rounded-2xl border border-wok-100 bg-white p-6 transition hover:shadow-md">
+        <div class="text-3xl">🛒</div>
+        <h2 class="mt-3 text-lg font-bold text-wok-900">Where to buy</h2>
+        <p class="mt-2 text-sm text-wok-700">
+          City-level sourcing guides — which grocers stock the real thing, and the closest
+          western-supermarket fallback when you can't get there.
+        </p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured dish -->
+  {featured && (
+    <section class="mx-auto max-w-5xl py-12">
+      <h2 class="text-2xl font-bold text-wok-900">Start here</h2>
+      <div class="mt-6 grid gap-8 rounded-2xl border border-wok-100 bg-white p-6 sm:p-8 md:grid-cols-2">
+        <div>
+          <span class="inline-block rounded-full bg-chili-100 px-3 py-1 text-xs font-medium text-chili-700">
+            {featured.data.cuisine} · {featured.data.difficulty}
+          </span>
+          <h3 class="mt-3 text-2xl font-bold text-wok-900">{featured.data.title}</h3>
+          <p class="mt-2 text-wok-700">{featured.data.description}</p>
+          <dl class="mt-4 grid grid-cols-3 gap-4 text-sm">
+            <div><dt class="text-wok-700">Total</dt><dd class="font-semibold">{featured.data.totalTime}</dd></div>
+            <div><dt class="text-wok-700">Serves</dt><dd class="font-semibold">{featured.data.servings}</dd></div>
+            <div><dt class="text-wok-700">Level</dt><dd class="font-semibold">{featured.data.difficulty}</dd></div>
+          </dl>
+          <a href={`/recipes/${featured.id}`} class="mt-5 inline-block rounded-lg bg-chili-600 px-5 py-2.5 font-semibold text-white hover:bg-chili-700">
+            Read the recipe →
+          </a>
+        </div>
+        <div class="flex items-center justify-center rounded-xl bg-wok-50 p-8 text-center">
+          <div>
+            <div class="text-6xl">🌶️</div>
+            <p class="mt-3 text-sm text-wok-700">Hero image placeholder<br />({featured.data.heroImage})</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Cook-along CTA -->
+  <section class="mx-auto max-w-5xl py-12">
+    <div class="rounded-2xl border border-wok-100 bg-wok-50 p-8 text-center sm:p-12">
+      <h2 class="text-2xl font-bold text-wok-900">Cook it, post it, get featured</h2>
+      <p class="mx-auto mt-2 max-w-xl text-wok-700">
+        This is a cook-along community. Make the dish — even if it's a glorious failure — post it
+        with `#WokBridgeCook`, and we'll feature the best (and the most chaotic) every week.
+      </p>
+      <a href="/cook-along" class="mt-5 inline-block rounded-lg bg-chili-600 px-5 py-2.5 font-semibold text-white hover:bg-chili-700">
+        Join the cook-along →
+      </a>
+    </div>
+  </section>
+
+  <!-- Email capture -->
+  <section class="mx-auto max-w-3xl py-12">
+    <EmailCapture />
+  </section>
+
+  <!-- Latest content -->
+  <section class="mx-auto max-w-5xl py-12">
+    <div class="grid gap-8 sm:grid-cols-2">
+      {stories[0] && (
+        <a href={`/stories/${stories[0].id}`} class="group">
+          <p class="text-xs font-medium uppercase tracking-wide text-chili-600">Culture</p>
+          <h3 class="mt-1 text-lg font-bold text-wok-900 group-hover:text-chili-600">{stories[0].data.title}</h3>
+          <p class="mt-1 text-sm text-wok-700">{stories[0].data.description}</p>
+        </a>
+      )}
+      {guides[0] && (
+        <a href={`/guides/${guides[0].id}`} class="group">
+          <p class="text-xs font-medium uppercase tracking-wide text-chili-600">Sourcing</p>
+          <h3 class="mt-1 text-lg font-bold text-wok-900 group-hover:text-chili-600">{guides[0].data.title}</h3>
+          <p class="mt-1 text-sm text-wok-700">{guides[0].data.description}</p>
+        </a>
+      )}
+    </div>
+  </section>
+</BaseLayout>

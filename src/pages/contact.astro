@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SOCIAL } from '../consts';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch — corrections, sourcing tips, brand partnerships, or just to say your 辣椒炒肉 turned out great."
+  article
+>
+  <article class="prose">
+    <h1>Contact</h1>
+    <p>
+      Spotted an error in a recipe? Found a great substitute we missed? Want to partner? Or just
+      want to tell us your 辣椒炒肉 turned out great (or terrible)? We read everything.
+    </p>
+
+    <h2>Email</h2>
+    <p><a href={`mailto:${SOCIAL.email}`}>{SOCIAL.email}</a></p>
+
+    <h2>Social</h2>
+    <ul>
+      <li><a href={SOCIAL.tiktok} target="_blank" rel="noopener">TikTok</a></li>
+      <li><a href={SOCIAL.instagram} target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href={SOCIAL.youtube} target="_blank" rel="noopener">YouTube</a></li>
+    </ul>
+
+    <h2>Send a message</h2>
+    <p>Use the form below. (MVP uses an embedded Tally or Google Form — replace the iframe src with your real form URL.)</p>
+  </article>
+
+  <!-- TODO: replace src with real Tally or Google Form embed URL -->
+  <iframe
+    src="https://tally.so/embed/TODO"
+    class="mt-4 h-[480px] w-full rounded-lg border border-wok-100"
+    title="Contact form"
+  ></iframe>
+</BaseLayout>

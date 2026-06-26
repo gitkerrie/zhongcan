@@ -1,0 +1,35 @@
+---
+/**
+ * AdSense ad slot — renders nothing until AdSense is approved and the
+ * publisher ID is set in src/consts.ts (SITE.adsensePublisherId).
+ *
+ * When approved, this drops in a responsive ad unit. Before approval it
+ * stays empty so the site never serves a broken/placeholder ad and stays
+ * AdSense-policy-clean during review.
+ */
+import { SITE } from '../consts';
+interface Props {
+  slot: string; // AdSense ad slot ID
+  format?: string; // default "auto" (responsive)
+  label?: string;
+}
+const { slot, format = 'auto', label = 'Advertisement' } = Astro.props;
+const pubId = SITE.adsensePublisherId;
+const ready = Boolean(pubId);
+---
+
+{ready ? (
+  <div class="my-8 text-center">
+    <p class="mb-1 text-xs uppercase tracking-wide text-wok-700">{label}</p>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={pubId}
+      data-ad-slot={slot}
+      data-ad-format={format}
+      data-full-width-responsive="true"
+    />
+  </div>
+) : (
+  <div class="my-8 hidden" aria-hidden="true" />
+)}

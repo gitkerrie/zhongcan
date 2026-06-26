@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+const updated = 'June 25, 2026';
+---
+
+<BaseLayout title="Privacy Policy" description={`Privacy policy for ${SITE.name}.`} article>
+  <article class="prose">
+    <h1>Privacy Policy</h1>
+    <p><em>Last updated: {updated}</em></p>
+
+    <p>
+      This Privacy Policy describes how {SITE.name} ("we", "us", or "our") collects, uses, and
+      shares information when you visit {SITE.domain} (the "Site"). This policy is written to be
+      compatible with Google AdSense requirements and general data-protection best practices.
+    </p>
+
+    <h2>Information we collect</h2>
+    <ul>
+      <li><strong>Information you provide:</strong> your email address if you subscribe to our newsletter, and anything you submit via our contact or cook-along forms.</li>
+      <li><strong>Automatic information:</strong> standard server logs (IP address, browser type, pages visited, referring URLs) and cookies set by us and by third-party services described below.</li>
+    </ul>
+
+    <h2>Cookies and third-party services</h2>
+    <p>We use the following third-party services, which may set cookies and collect information as described in their own policies:</p>
+    <ul>
+      <li><strong>Google AdSense</strong> — serves ads and uses cookies to personalize ad content and measure performance. Google and its partners may use cookies based on your prior visits to this and other sites. <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google's ad privacy settings</a>.</li>
+      <li><strong>Google Analytics</strong> (if enabled) — collects anonymized usage data to help us understand how the Site is used.</li>
+      <li><strong>Email provider</strong> (e.g. MailerLite) — manages newsletter subscriptions.</li>
+      <li><strong>Form provider</strong> (e.g. Tally or Google Forms) — processes cook-along and contact submissions.</li>
+    </ul>
+
+    <h2>How we use information</h2>
+    <ul>
+      <li>To operate, improve, and secure the Site.</li>
+      <li>To send the newsletter you signed up for (you can unsubscribe at any time).</li>
+      <li>To respond to your submissions and messages.</li>
+      <li>To measure and personalize advertising.</li>
+    </ul>
+
+    <h2>Your choices</h2>
+    <ul>
+      <li>You can unsubscribe from email at any time via the link in any email.</li>
+      <li>You can manage ad personalization via <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a> or install <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">DAA's opt-out</a>.</li>
+      <li>You can disable cookies in your browser, though some site features may not work as intended.</li>
+    </ul>
+
+    <h2>Children's privacy</h2>
+    <p>The Site is not directed to children under 13, and we do not knowingly collect personal information from them.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>We may update this policy from time to time. Material changes will be reflected in the "last updated" date above.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy? <a href="/contact">Contact us</a>.</p>
+  </article>
+</BaseLayout>

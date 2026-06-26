@@ -1,0 +1,41 @@
+---
+/**
+ * Email capture — the audience asset for ad-monetization.
+ * MVP uses a plain form posting to a MailerLite (or ConvertKit) embed endpoint.
+ * TODO: replace form action + list ID with real provider after signup.
+ */
+interface Props {
+  heading?: string;
+  subheading?: string;
+}
+const {
+  heading = 'Get the next recipe + sourcing guide',
+  subheading = 'One email per new dish. No spam. Unsubscribe anytime.',
+} = Astro.props;
+---
+
+<aside class="rounded-2xl border border-wok-100 bg-white p-6 shadow-sm sm:p-8">
+  <h2 class="text-lg font-bold text-wok-900">{heading}</h2>
+  <p class="mt-1 text-sm text-wok-700">{subheading}</p>
+  <!-- TODO: replace with real MailerLite / ConvertKit form action + list id -->
+  <form
+    class="mt-4 flex flex-col gap-3 sm:flex-row"
+    action="https://mailerlite.example.com/subscribe"
+    method="post"
+    target="_blank"
+  >
+    <input
+      type="email"
+      name="email"
+      required
+      placeholder="you@email.com"
+      class="flex-1 rounded-lg border border-wok-100 bg-wok-50 px-4 py-2 text-sm outline-none focus:border-chili-500"
+    />
+    <button
+      type="submit"
+      class="rounded-lg bg-chili-600 px-5 py-2 text-sm font-semibold text-white hover:bg-chili-700"
+    >
+      Subscribe
+    </button>
+  </form>
+</aside>

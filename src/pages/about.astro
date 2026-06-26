@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout
+  title="About"
+  description={`About ${SITE.name} — why we exist and what we're building.`}
+  article
+>
+  <article class="prose">
+    <h1>About {SITE.name}</h1>
+
+    <p>
+      {SITE.name} exists for one reason: the gap between <em>takeout Chinese</em> and
+      <em>actual Chinese home cooking</em>. For decades, the dishes that traveled West were the
+      sweet, deep-fried, crowd-pleasing ones. The everyday food that a billion people actually eat
+      at home — savory, regional, unapologetic — barely made it through.
+    </p>
+
+    <p>
+      In 2025-2026 that changed. A humble Hunan stir-fry called 辣椒炒肉 (chili stir-fried pork)
+      went viral on TikTok and YouTube, and Western home cooks started asking the right questions:
+      <em>what is this dish, where does it come from, and how do I make it with what I can actually
+      buy?</em>
+    </p>
+
+    <h2>What we're building</h2>
+    <p>Three things, designed to work together:</p>
+    <ul>
+      <li><strong>Precise recipes</strong> with exact quantities (no "season to taste") and a substitution ladder for every ingredient.</li>
+      <li><strong>Cultural stories</strong> — the history, the region, the technique, the "why" behind each dish.</li>
+      <li><strong>City-level sourcing guides</strong> — exactly where to buy the ingredients in your city, and what to use when you can't find them.</li>
+    </ul>
+
+    <h2>Who this is for</h2>
+    <p>
+      English-speaking cooks who want real Chinese home cooking — not the banquet, not the takeout,
+      the Tuesday. If you've ever closed a recipe tab because one ingredient was unfindable, this
+      site is built for you.
+    </p>
+
+    <h2>How we make money</h2>
+    <p>
+      This site is supported by advertising and brand partnerships. We're building a defined,
+      reachable audience of people who care about Chinese cooking — which is exactly what
+      food-forward brands (sauces, cookware, grocers) want to reach. Editorial content is never
+      for sale; sponsorships are clearly labeled and integrated so they enable the content rather
+      than interrupt it.
+    </p>
+
+    <h2>Editorial standards</h2>
+    <ul>
+      <li>Recipes are precise and tested. Every ingredient has a substitution ladder so the recipe never dies on a missing item.</li>
+      <li>Cultural claims are sourced and regional, not flattened into "spicy Chinese food."</li>
+      <li>Sourcing guides are based on real walk-throughs. Placeholders are marked as placeholders until verified.</li>
+      <li>Sponsored content is disclosed. Always.</li>
+    </ul>
+
+    <p>Questions or corrections? <a href="/contact">Get in touch</a>.</p>
+  </article>
+</BaseLayout>

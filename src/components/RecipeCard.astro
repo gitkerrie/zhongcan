@@ -1,0 +1,70 @@
+---
+/**
+ * Printable / screenshot-able recipe card — the UGC-loop enabler.
+ * Foreign cooks screenshot this, cook, then post. Designed to be legible on its own.
+ */
+interface Ingredient {
+  item: string;
+  itemZh?: string;
+  amount: string;
+  substitutes?: string[];
+}
+interface Props {
+  title: string;
+  cuisine: string;
+  prepTime: string;
+  cookTime: string;
+  totalTime: string;
+  servings: string;
+  difficulty: string;
+  ingredients: Ingredient[];
+  steps: string[];
+}
+const {
+  title,
+  cuisine,
+  prepTime,
+  cookTime,
+  totalTime,
+  servings,
+  difficulty,
+  ingredients,
+  steps,
+} = Astro.props;
+---
+
+<article class="overflow-hidden rounded-2xl border border-wok-100 bg-white shadow-sm print:border-0 print:shadow-none">
+  <div class="bg-chili-600 px-6 py-4 text-white">
+    <h3 class="text-xl font-bold">{title}</h3>
+    <p class="text-sm text-chili-50">{cuisine} cuisine</p>
+  </div>
+  <div class="grid gap-6 p-6 sm:grid-cols-5">
+    <dl class="grid grid-cols-2 gap-3 text-sm sm:col-span-2 sm:grid-cols-1">
+      <div><dt class="text-wok-700">Prep</dt><dd class="font-semibold text-wok-900">{prepTime}</dd></div>
+      <div><dt class="text-wok-700">Cook</dt><dd class="font-semibold text-wok-900">{cookTime}</dd></div>
+      <div><dt class="text-wok-700">Total</dt><dd class="font-semibold text-wok-900">{totalTime}</dd></div>
+      <div><dt class="text-wok-700">Servings</dt><dd class="font-semibold text-wok-900">{servings}</dd></div>
+      <div><dt class="text-wok-700">Difficulty</dt><dd class="font-semibold text-wok-900">{difficulty}</dd></div>
+    </dl>
+    <div class="sm:col-span-3">
+      <h4 class="mb-2 text-sm font-bold uppercase tracking-wide text-wok-700">Ingredients</h4>
+      <ul class="space-y-1 text-sm">
+        {ingredients.map((ing) => (
+          <li class="flex gap-2">
+            <span class="text-chili-600">▸</span>
+            <span>
+              <span class="font-medium text-wok-900">{ing.amount}</span>
+              <span class="text-wok-700"> {ing.item}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-wok-100 p-6">
+    <h4 class="mb-2 text-sm font-bold uppercase tracking-wide text-wok-700">Steps</h4>
+    <ol class="list-decimal space-y-2 pl-5 text-sm">
+      {steps.map((step) => <li class="leading-6">{step}</li>)}
+    </ol>
+  </div>
+</article>

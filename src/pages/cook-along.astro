@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+
+// Seeded gallery — placeholder entries to model what UGC submissions look like.
+// Replace with real submissions (and eventually a fetched gallery) as the loop fills.
+const seedGallery = [
+  { handle: '@sarah.cooks.nyc', caption: 'First attempt. Blistered the chilies too long but the wok hei was REAL.', emoji: '🔥' },
+  { handle: '@marco_kitchen', caption: 'Used jalapeños + Anaheim like the guide said. Worked perfectly.', emoji: '🌶️' },
+  { handle: '@emmatries', caption: 'Glorious failure #1. Pork steamed instead of seared. Round 2 tomorrow.', emoji: '😅' },
+  { handle: '@tom.eats', caption: 'Nailed it on try #3. The dry-blister step is everything.', emoji: '✅' },
+];
+---
+
+<BaseLayout
+  title="Cook Along — Show Your 辣椒炒肉"
+  description="Make the dish, post it with #WokBridgeCook, get featured. We spotlight the best attempts and the most gloriously failed ones every week."
+>
+  <section class="mx-auto max-w-3xl py-10">
+    <p class="text-sm font-medium uppercase tracking-wide text-chili-600">Community · UGC</p>
+    <h1 class="mt-2 text-3xl font-bold text-wok-900 sm:text-4xl">Cook it. Post it. Get featured.</h1>
+    <p class="mt-4 text-lg text-wok-700">
+      This isn't a comments section — it's a cook-along. Make 辣椒炒肉, post your version (yes,
+      even the disasters), and we feature the best — and the most chaotic — every week. Cooking
+      fails are welcome here. They're how everyone learns.
+    </p>
+  </section>
+
+  <!-- How to join -->
+  <section class="mx-auto max-w-3xl rounded-2xl border border-wok-100 bg-white p-6 sm:p-8">
+    <h2 class="text-xl font-bold text-wok-900">How to join</h2>
+    <ol class="mt-4 list-decimal space-y-3 pl-6 text-wok-700">
+      <li><strong class="text-wok-900">Cook the dish.</strong> Follow the <a href="/recipes/chili-stir-fried-pork" class="text-chili-600 underline">recipe</a>. Use the substitution ladder if you can't find an ingredient.</li>
+      <li><strong class="text-wok-900">Film or photograph it.</strong> A 15-second vertical clip or a single photo. Don't stage it — real is better.</li>
+      <li><strong class="text-wok-900">Post it</strong> on TikTok, Instagram, or YouTube Shorts with the hashtag <code class="rounded bg-wok-100 px-1.5 py-0.5 text-chili-700">#WokBridgeCook</code>.</li>
+      <li><strong class="text-wok-900">Tag us</strong> so we see it. We stitch and respond to every real submission.</li>
+    </ol>
+    <p class="mt-4 rounded-lg bg-chili-50 p-4 text-sm text-chili-700">
+      <strong>Pro tip:</strong> "I failed at this" posts get featured more than perfect ones. The
+      algorithm — and this community — rewards honesty. Show the char, the mess, the try-again.
+    </p>
+  </section>
+
+  <AdSlot slot="0000000000" />
+
+  <!-- Seed gallery -->
+  <section class="mx-auto max-w-4xl py-10">
+    <h2 class="text-xl font-bold text-wok-900">Recent cooks</h2>
+    <p class="text-sm text-wok-700">Seeded examples below. Real submissions replace these as the loop fills.</p>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      {seedGallery.map((post) => (
+        <figure class="overflow-hidden rounded-2xl border border-wok-100 bg-white">
+          <div class="flex aspect-video items-center justify-center bg-gradient-to-br from-wok-100 to-wok-50 text-5xl">
+            {post.emoji}
+          </div>
+          <figcaption class="p-4">
+            <p class="text-sm font-semibold text-wok-900">{post.handle}</p>
+            <p class="mt-1 text-sm text-wok-700">{post.caption}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- Submission form embed -->
+  <section class="mx-auto max-w-2xl py-10">
+    <div class="rounded-2xl border border-wok-100 bg-wok-50 p-6 sm:p-8">
+      <h2 class="text-xl font-bold text-wok-900">Submit your cook</h2>
+      <p class="mt-1 text-sm text-wok-700">
+        Prefer to submit directly? Drop your link and a caption. (MVP uses an embedded Tally / Google
+        Form — replace the iframe below with your real form URL.)
+      </p>
+      <!-- TODO: replace src with real Tally or Google Form embed URL -->
+      <iframe
+        src="https://tally.so/embed/TODO"
+        class="mt-4 h-96 w-full rounded-lg border border-wok-100"
+        title="Submit your cook"
+      ></iframe>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import { SITE, NAV } from '../consts';
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-wok-100 bg-wok-50/90 backdrop-blur">
+  <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
+    <a href="/" class="flex items-center gap-2 font-bold text-wok-900">
+      <span class="text-xl">🌶️</span>
+      <span>{SITE.name}</span>
+    </a>
+    <ul class="hidden items-center gap-6 text-sm font-medium text-wok-700 sm:flex">
+      {NAV.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={[
+              'hover:text-chili-600',
+              path === item.href || (item.href !== '/' && path.startsWith(item.href))
+                ? 'text-chili-600'
+                : '',
+            ]}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <!-- mobile nav: simple select to avoid JS for MVP -->
+    <details class="relative sm:hidden">
+      <summary class="cursor-pointer list-none rounded border border-wok-100 px-3 py-1 text-sm">Menu</summary>
+      <ul class="absolute right-0 mt-2 w-44 rounded border border-wok-100 bg-white p-2 shadow-lg">
+        {NAV.map((item) => (
+          <li>
+            <a href={item.href} class="block rounded px-2 py-1 text-sm hover:bg-wok-50">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  </nav>
+</header>

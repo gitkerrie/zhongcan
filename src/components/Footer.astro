@@ -1,0 +1,33 @@
+---
+import { SITE, NAV, SOCIAL } from '../consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-16 border-t border-wok-100 bg-wok-50">
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+    <div class="flex flex-col gap-8 sm:flex-row sm:justify-between">
+      <div class="max-w-sm">
+        <div class="flex items-center gap-2 font-bold text-wok-900">
+          <span class="text-xl">🌶️</span>
+          <span>{SITE.name}</span>
+        </div>
+        <p class="mt-2 text-sm text-wok-700">{SITE.tagline}</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
+        {NAV.map((item) => (
+          <a href={item.href} class="text-wok-700 hover:text-chili-600">{item.label}</a>
+        ))}
+        <a href="/privacy" class="text-wok-700 hover:text-chili-600">Privacy</a>
+        <a href="/contact" class="text-wok-700 hover:text-chili-600">Contact</a>
+      </nav>
+    </div>
+    <div class="mt-8 flex flex-col gap-2 border-t border-wok-100 pt-6 text-xs text-wok-700 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {SITE.name}. All rights reserved.</p>
+      <p>
+        <a href={SOCIAL.tiktok} class="hover:text-chili-600">TikTok</a> ·
+        <a href={SOCIAL.instagram} class="hover:text-chili-600">Instagram</a> ·
+        <a href={SOCIAL.youtube} class="hover:text-chili-600">YouTube</a>
+      </p>
+    </div>
+  </div>
+</footer>

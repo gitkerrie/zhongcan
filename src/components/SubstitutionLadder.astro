@@ -1,0 +1,55 @@
+---
+/**
+ * Substitution ladder — the core differentiation for foreign cooks.
+ * For each ingredient shows: ideal → common substitute → western-supermarket fallback.
+ * Used on recipe pages and sourcing guides so the data lives in content collections.
+ */
+interface Ingredient {
+  item: string;
+  itemZh?: string;
+  amount?: string;
+  substitutes?: string[];
+}
+interface Props {
+  ingredients: Ingredient[];
+  title?: string;
+}
+const { ingredients, title = 'Ingredient substitution ladder' } = Astro.props;
+---
+
+<section class="rounded-2xl border border-wok-100 bg-wok-50 p-6 sm:p-8">
+  <h2 class="text-lg font-bold text-wok-900">🔄 {title}</h2>
+  <p class="mt-1 text-sm text-wok-700">
+    Can't find an ingredient? Here's exactly what to use instead — from the ideal item down to
+    a western-supermarket fallback.
+  </p>
+  <ul class="mt-4 space-y-4">
+    {ingredients.map((ing) => (
+      <li class="rounded-lg bg-white p-4">
+        <div class="flex flex-wrap items-baseline gap-2">
+          <span class="font-semibold text-wok-900">{ing.item}</span>
+          {ing.itemZh && <span class="text-sm text-wok-700">({ing.itemZh})</span>}
+          {ing.amount && <span class="text-sm text-wok-700">· {ing.amount}</span>}
+        </div>
+        {ing.substitutes && ing.substitutes.length > 0 ? (
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-sm">
+            <span class="rounded bg-chili-100 px-2 py-0.5 text-xs font-medium text-chili-700">ideal</span>
+            {ing.substitutes.map((sub, i) => (
+              <>
+                <span class="text-wok-700">→</span>
+                <span class="rounded bg-wok-100 px-2 py-0.5 text-wok-900">
+                  {sub}
+                  {i === ing.substitutes!.length - 1 && (
+                    <span class="ml-1 text-xs text-wok-700">(western-supermarket fallback)</span>
+                  )}
+                </span>
+              </>
+            ))}
+          </div>
+        ) : (
+          <p class="mt-2 text-sm text-wok-700">Commonly available — no substitute needed.</p>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>

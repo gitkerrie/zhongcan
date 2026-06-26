@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../consts';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  /** path used by sitemap for canonical; defaults to Astro URL */
+  canonical?: string;
+  /** optional JSON-LD blocks to inject (recipe, breadcrumb, etc.) */
+  jsonLd?: object | object[];
+  /** set true on long-form article pages to constrain reading width + prose */
+  article?: boolean;
+}
+
+const { title, description, ogImage = SITE.defaultOgImage, canonical, jsonLd, article = false } = Astro.props;
+
+const pageTitle = `${title} · ${SITE.name}`;
+const canonicalURL = canonical
+  ? new URL(canonical, Astro.site).href
+  : new URL(Astro.url.pathname, Astro.site).href;
+const ogImageURL = new URL(ogImage, Astro.site).href;
+
+const webSiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.domain,
+  description: SITE.tagline,
+};
+
+const blocks = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Structured data -->
+    <script type="application/ld+json" set:html={JSON.stringify(webSiteJsonLd)} />
+    {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-chili-600 focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+    <Nav />
+    <main id="main" class={article ? 'mx-auto max-w-3xl px-4 py-10 sm:px-6' : 'px-4 sm:px-6'}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
